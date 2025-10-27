@@ -1,86 +1,152 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Administración</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Administrador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "nanoid": "https://esm.sh/nanoid@4.0.2"
+    }
+  }
+  </script>
 </head>
 <body>
-    <header class="admin-header">
-        <h1><i class="fas fa-cogs"></i> Panel de Administración</h1>
-        <div>
-            <a href="index.html" target="_blank" class="btn btn-secondary"><i class="fas fa-store"></i> Ver Tienda</a>
-            <button id="logout-btn" class="btn btn-danger"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
-        </div>
-    </header>
-    <main class="admin-container">
-        <div class="toolbar">
-            <h2>Gestión de Productos</h2>
-            <button id="add-product-btn" class="btn"><i class="fas fa-plus"></i> Añadir Nuevo Producto</button>
-        </div>
-        <div id="feedback-message" class="feedback-message" style="display: none;"></div>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Imagen</th>
-                        <th>Nombre</th>
-                        <th>Descripción</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Vendidos</th>
-                        <th>Ganancia</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="product-table-body">
-                    <!-- Filas de productos se insertarán aquí -->
-                </tbody>
-            </table>
-        </div>
-    </main>
-
-    <!-- Modal para Añadir/Editar Producto -->
-    <div id="product-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h2 id="modal-title">Añadir Producto</h2>
-            <form id="product-form">
-                <input type="hidden" id="product-id">
-                <div class="form-group">
-                    <label for="name">Nombre del Producto</label>
-                    <input type="text" id="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="description">Descripción</label>
-                    <textarea id="description" rows="3" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="price">Precio</label>
-                    <input type="number" id="price" min="0" step="0.01" required>
-                </div>
-                <div class="form-group">
-                    <label for="stock">Stock</label>
-                    <input type="number" id="stock" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="sold">Vendidos</label>
-                    <input type="number" id="sold" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="image">URL de la Imagen</label>
-                    <input type="url" id="image" required>
-                </div>
-                <button type="submit" class="btn">Guardar Cambios</button>
-            </form>
-        </div>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">MA</div>
+      <div>
+        <strong>Admin</strong>
+        <small>Maquillaje</small>
+      </div>
     </div>
-    
-    <script type="module" src="js/admin.js"></script>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="usuarios">Usuarios</button>
+      <button class="nav-btn" data-view="productos">Productos</button>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <h1 id="view-title">Usuarios registrados</h1>
+      <div class="actions" id="top-actions">
+        <button class="btn primary" id="btn-add-producto" hidden>+ Agregar producto</button>
+      </div>
+    </header>
+
+    <section id="view-usuarios" class="view">
+      <div class="card">
+        <div class="card-head">
+          <div class="search">
+            <input id="search-usuario" type="search" placeholder="Buscar usuario..." />
+          </div>
+          <span class="muted">Lista de usuarios registrados</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-usuarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-productos" class="view" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div class="search">
+            <input id="search-producto" type="search" placeholder="Buscar producto..." />
+          </div>
+          <span class="muted">Administrar catálogo de maquillaje</span>
+        </div>
+        <div class="grid" id="grid-productos"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Producto -->
+  <dialog id="modal-producto" class="modal">
+    <form method="dialog" class="modal-content" id="form-producto">
+      <div class="modal-header">
+        <h2 id="modal-title">Nuevo producto</h2>
+        <button class="icon-btn" type="button" id="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label class="field">
+            <span>Nombre</span>
+            <input type="text" id="inp-nombre" required />
+          </label>
+          <label class="field">
+            <span>Marca</span>
+            <input type="text" id="inp-marca" placeholder="Ej. GlowUp" />
+          </label>
+          <label class="field">
+            <span>Precio (USD)</span>
+            <input type="number" id="inp-precio" min="0" step="0.01" required />
+          </label>
+          <label class="field">
+            <span>Categoría</span>
+            <select id="inp-categoria">
+              <option value="Labial">Labial</option>
+              <option value="Base">Base</option>
+              <option value="Rubor">Rubor</option>
+              <option value="Sombras">Sombras</option>
+              <option value="Máscara">Máscara</option>
+              <option value="Iluminador">Iluminador</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Imagen (URL)</span>
+            <input type="url" id="inp-img-url" placeholder="https://..." />
+            <small class="muted">Recomendado usar un enlace público (CDN/tu servidor).</small>
+          </label>
+          <label class="field">
+            <span>Subir imagen (opcional)</span>
+            <input type="file" id="inp-img-file" accept="image/*" />
+            <small class="muted">Se usa para vista previa. No se guarda como base64.</small>
+          </label>
+          <label class="field full">
+            <span>Descripción</span>
+            <textarea id="inp-desc" rows="3" placeholder="Detalles del producto"></textarea>
+          </label>
+        </div>
+
+        <div class="preview">
+          <div class="preview-img">
+            <img id="preview-img" alt="Vista previa" />
+          </div>
+          <div class="preview-info">
+            <strong id="preview-title">Sin nombre</strong>
+            <span class="muted" id="preview-sub">—</span>
+            <span class="price" id="preview-price">$0.00</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" type="button" id="btn-delete" hidden>Eliminar</button>
+        <div class="spacer"></div>
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" type="submit" id="btn-save">Guardar</button>
+      </div>
+      <input type="hidden" id="inp-id" />
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
+
